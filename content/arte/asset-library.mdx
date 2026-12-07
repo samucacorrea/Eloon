@@ -1,0 +1,35 @@
+---
+title: Art / Asset Library
+description: Índice inicial para concepts, modelos, materiais, VFX, UI, áudio e arquivos de referência.
+section: Arte & Assets
+status: rascunho
+updated: 2026-10-20
+order: 61
+tags: [assets, biblioteca, nomenclatura]
+---
+
+A biblioteca ainda não contém assets sincronizados. Esta página define como eles deverão entrar no projeto sem perder autoria, versão ou contexto.
+
+## Estrutura recomendada
+
+```text
+assets/
+  characters/
+  creatures/
+  environments/
+  props/
+  vfx/
+  ui/
+  audio/
+  references/
+```
+
+## Metadados mínimos
+
+Cada asset deve registrar proprietário, status, versão, licença ou origem, uso previsto e links para a ficha de personagem, criatura ou região correspondente.
+
+<Risk>Não copiar arquivos para `sources/`. Esse diretório, quando sincronizado, é referência somente leitura e pode ser substituído.</Risk>
+
+## Estados de produção
+
+`brief` → `concept` → `blockout` → `production` → `review` → `approved` → `deprecated`

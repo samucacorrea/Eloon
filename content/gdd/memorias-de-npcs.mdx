@@ -1,0 +1,52 @@
+---
+title: Memórias de NPCs
+description: Especificação do sistema autoral que conecta Ecos especiais, memórias nomeadas e consequências no mundo.
+section: Game Design
+status: aprovado
+updated: 2026-10-20
+order: 12
+tags: [ecos, memórias, npc, essência, narrativa]
+---
+
+O sistema de memórias cria consequências narrativas controláveis sem exigir que cada NPC mantenha uma simulação complexa do jogador.
+
+<Decision>Ecos comuns geram **essência**. Ecos especiais liberam **memórias nomeadas**, previamente associadas a NPCs específicos e a consequências roteirizadas. Não existe geração aleatória de memórias.</Decision>
+
+## Regra funcional
+
+| Tipo de encontro | Recompensa | Efeito social |
+|---|---|---|
+| Eco comum | Essência | Nenhuma memória é criada |
+| Eco especial | Memória nomeada | Ativa estados roteirizados em um ou mais NPCs |
+
+Uma memória especial é um conteúdo autoral com identidade própria. Exemplo de estrutura — **não de cânone**:
+
+```text
+MEM_AVO_DE_LIA
+origem: ECO_ESPECIAL_POMAR
+destinatário: NPC_LIA
+estado anterior: cumprimento_distante
+estado posterior: reconhece_objeto_do_avo
+consequência: nova conversa + detalhe ambiental
+```
+
+## Modelo de estado recomendado
+
+O MVP técnico precisa de poucos elementos:
+
+1. Um identificador único para cada memória.
+2. Um registro persistente de memórias libertadas.
+3. Condições nos diálogos e eventos: `se memória X foi libertada`.
+4. Uma consequência principal por memória, com variações opcionais limitadas.
+
+<Risk>Não criar uma “IA de memória” geral. Não sortear parentescos, falas ou consequências. O custo narrativo e de teste cresceria de forma combinatória e seria incompatível com o escopo atual.</Risk>
+
+## Critério de viabilidade
+
+O sistema é viável se o primeiro vertical slice limitar-se a **3–5 Ecos especiais**, **3–5 memórias** e **2–4 NPCs reativos**. Cada memória precisa de uma ficha de conteúdo, implementação de estado, diálogo antes/depois e teste de regressão.
+
+## Exemplo de consequência
+
+Uma garota que inicialmente apenas cumprimenta o jogador pode receber uma memória ligada ao avô. Depois disso, sua fala, postura ou um detalhe próximo muda. A relação é escrita de antemão; o jogo apenas verifica o estado.
+
+Consulte a [taxonomia do Bestiário](/docs/bestiario/taxonomia), o [registro de Ecos](/docs/bestiario/ecos) e a [arquitetura técnica](/docs/producao/arquitetura).

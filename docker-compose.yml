@@ -1,0 +1,14 @@
+services:
+  gamehub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: eloon-gamehub:latest
+    container_name: eloon-gamehub
+    init: true
+    restart: unless-stopped
+    environment:
+      DOCS_USER: ${DOCS_USER:?Defina DOCS_USER no arquivo .env}
+      DOCS_PASSWORD: ${DOCS_PASSWORD:?Defina DOCS_PASSWORD no arquivo .env}
+    ports:
+      - "${PORT:-3000}:3000"

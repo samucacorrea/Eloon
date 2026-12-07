@@ -1,0 +1,40 @@
+---
+title: Arquitetura técnica
+description: Estratégia de implementação enxuta para conteúdo autoral, estados persistentes e crescimento controlado.
+section: Produção & Técnica
+status: proposta
+updated: 2026-10-20
+order: 70
+tags: [arquitetura, implementação, estados, dados]
+---
+
+Esta arquitetura descreve o sistema de memórias de forma independente da engine. Ela pode ser traduzida para data assets, resources, JSON ou banco interno conforme a tecnologia escolhida.
+
+## Dados
+
+Uma memória precisa de identificador, nome editorial, origem, condições, efeitos e referências de conteúdo. O save game guarda apenas o identificador e, se necessário, um estágio.
+
+```ts
+type MemoryState = "locked" | "released" | "resolved";
+
+type NamedMemory = {
+  id: string;
+  sourceEchoId: string;
+  affectedNpcIds: string[];
+  effects: string[];
+};
+```
+
+## Fluxo
+
+1. O Eco especial é concluído.
+2. O jogo valida o ID da memória associada.
+3. O estado persistente muda para `released`.
+4. Diálogos, eventos e apresentação consultam esse estado.
+5. QA verifica estado anterior, posterior, save/load e ordem alternativa.
+
+<Decision type="proposal">Usar conteúdo orientado a dados e flags explícitas no vertical slice. Só introduzir grafos ou ferramentas visuais se o volume real demonstrar necessidade.</Decision>
+
+## Portal de documentação
+
+Este portal usa Next.js, TypeScript, Tailwind e MDX versionado. O acesso de produção é protegido por autenticação HTTP básica via variáveis `DOCS_USER` e `DOCS_PASSWORD`; para equipes maiores, migrar para identidade corporativa antes de expor conteúdo sensível.
